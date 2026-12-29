@@ -1,0 +1,42 @@
+<script>
+var C=[["Стрижки",[["Стрижка с укладкой","Обсудим длину, вымоем волосы и покажем, как уложить их дома.","2 200 ₽","60 мин"],["Чёлка","Подровняем срез или оформим новую чёлку.","600 ₽","20 мин"]]],["Окрашивание",[["Один тон","Подберём оттенок и выровняем цвет по длине.","4 500 ₽","120 мин"],["Тонирование","Освежим оттенок и добавим блеск.","3 000 ₽","90 мин"]]],["Укладки",[["На брашинг","Приподнимем корни и вытянем пряди круглой щёткой.","1 500 ₽","45 мин"],["Мягкие волны","Создадим свободные локоны с лёгкой фиксацией.","2 000 ₽","60 мин"]]],["Маникюр",[["Без покрытия","Придадим форму ногтям и обработаем кутикулу.","1 300 ₽","45 мин"],["С гель-лаком","Маникюр и однотонное покрытие.","2 100 ₽","90 мин"]]],["Брови",[["Коррекция","Оформим брови пинцетом, сохранив естественную густоту.","800 ₽","20 мин"],["Форма и цвет","Скорректируем форму и окрасим волоски.","1 400 ₽","40 мин"]]],["Макияж",[["Дневной","Лёгкий тон, румяна и мягкий акцент на глаза.","2 500 ₽","45 мин"],["Вечерний","Подберём палитру к наряду и сделаем стойкий макияж.","3 500 ₽","75 мин"]]]];
+var ci=0,si=0,T=document.getElementById('tabs'),L=document.getElementById('list'),D=document.getElementById('det');
+function z(n){return (n<10?'0':'')+n}
+function draw(){var g0=document.querySelector('.gear');if(g0)g0.style.setProperty('--i',ci);
+T.innerHTML=C.map(function(c,i){return '<button role="tab" aria-selected="'+(i==ci)+'" data-c="'+i+'"><small>'+z(i+1)+'</small>'+c[0]+'<small style="margin:0 0 0 8px">'+c[1].length+'</small></button>'}).join('');
+var s=C[ci][1];
+L.innerHTML=s.map(function(x,i){return '<button aria-current="'+(i==si)+'" data-s="'+i+'"><small>'+z(i+1)+'</small>'+x[0]+'</button>'}).join('');
+var x=s[si];
+D.innerHTML='<div class="k"><span>'+C[ci][0]+'</span><span>'+z(si+1)+' — '+z(s.length)+'</span></div><h3>'+x[0]+'</h3><p>'+x[1]+'</p><div class="pr"><span>'+x[2]+'</span><small>'+x[3]+'</small></div>';
+}
+T.onclick=function(e){var b=e.target.closest('button');if(b){ci=+b.dataset.c;si=0;draw()}};
+L.onclick=function(e){var b=e.target.closest('button');if(b){si=+b.dataset.s;draw()}};
+draw();
+(function(){var g=document.querySelector('.gear'),q=window.matchMedia('(prefers-reduced-motion: reduce)'),t=0;
+function u(){t=0;if(q.matches)return;g.style.transform='rotate('+(window.scrollY*.18)+'deg)'}
+window.addEventListener('scroll',function(){if(!t)t=requestAnimationFrame(u)},{passive:true});u()})();
+</script>
+<script>
+(() => {
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  if (!('IntersectionObserver' in window) || !HTMLElement.prototype.animate) return;
+
+  const observer = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      observer.unobserve(entry.target);
+      if (reducedMotion.matches) continue;
+
+      entry.target.animate([
+        { opacity: 0, translate: '0 44px' },
+        { opacity: 1, translate: '0 0' }
+      ], { duration: 850, easing: 'cubic-bezier(.22, .61, .36, 1)' });
+    }
+  }, { threshold: 0.15 });
+
+  document.querySelectorAll('main section h2').forEach(heading => observer.observe(heading));
+})();
+</script>
+</body>
+
+</html>
